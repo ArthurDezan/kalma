@@ -1,0 +1,52 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" color="primary"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Estoque</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding-horizontal" style="--background: var(--ion-background-color);">
+
+  <ion-searchbar 
+    placeholder="Buscar aroma..." 
+    (ionChange)="carregarDados($event)" 
+    debounce="500"
+    style="--border-radius: 20px; --box-shadow: none; padding-top: 10px;">
+  </ion-searchbar>
+
+  <ion-list style="background: transparent;">
+    
+    <ion-item-sliding *ngFor="let p of listaProdutos" style="margin-bottom: 15px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+      
+      <ion-item lines="none" style="--background: white; border-radius: 15px;">
+        
+        <ion-avatar slot="start" style="background: var(--ion-color-tertiary); display: flex; align-items: center; justify-content: center; border-radius: 12px;">
+          <ion-icon name="cube-outline" color="primary" style="font-size: 24px;"></ion-icon>
+        </ion-avatar>
+
+        <ion-label class="ion-text-wrap">
+          <h2 style="font-weight: 700; color: #444; font-size: 1rem;">{{ p.nome }}</h2>
+          <p style="color: var(--ion-color-primary); font-weight: 700; font-size: 1.1em; margin-top: 4px;">
+            R$ {{ formatarPreco(p.valor) }}
+          </p>
+        </ion-label>
+
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="excluir(p)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+
+    </ion-item-sliding>
+    </ion-list>
+
+  <div *ngIf="listaProdutos.length === 0" class="ion-text-center ion-padding" style="opacity: 0.6;">
+    <ion-icon name="leaf-outline" style="font-size: 40px; color: var(--ion-color-primary);"></ion-icon>
+    <p>Nenhum produto encontrado.</p>
+  </div>
+
+</ion-content>

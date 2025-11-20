@@ -1,37 +1,57 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
+/* --- FONTE E GERAL --- */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
 
-/* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+* {
+  font-family: 'Nunito', sans-serif; /* Uma fonte mais redonda e amigável */
+}
 
-/* Basic CSS for apps built with Ionic */
-@import "@ionic/angular/css/normalize.css";
-@import "@ionic/angular/css/structure.css";
-@import "@ionic/angular/css/typography.css";
-@import "@ionic/angular/css/display.css";
+/* --- TOOLBAR (O cabeçalho) --- */
+ion-toolbar {
+  --background: transparent; /* Remove a cor sólida pesada */
+  --color: var(--ion-color-primary); /* Texto verde */
+  padding-top: 10px;
+}
 
-/* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
+ion-title {
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+/* --- BOTÕES --- */
+ion-button {
+  --border-radius: 25px; /* Botões bem redondos */
+  --box-shadow: 0 4px 10px rgba(107, 144, 128, 0.3); /* Sombra suave */
+  font-weight: 600;
+  text-transform: none; /* Tira o texto tudo maiúsculo */
+  letter-spacing: 0.5px;
+}
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+/* --- INPUTS E CAMPOS --- */
+ion-item {
+  --background: #ffffff;
+  --border-radius: 15px;
+  --padding-start: 15px;
+  --inner-padding-end: 15px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* Sombra leve para parecer flutuar */
+  --border-color: transparent; /* Remove a linha feia embaixo */
+}
+
+/* Ajuste para os itens deslizantes (Sliding) */
+ion-item-sliding {
+  margin-bottom: 12px;
+  border-radius: 15px;
+  overflow: visible; /* Permite ver a sombra */
+}
+
+/* --- CARD DA HOME --- */
+.welcome-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(107, 144, 128, 0.15);
+  text-align: center;
+  margin-bottom: 30px;
+}
