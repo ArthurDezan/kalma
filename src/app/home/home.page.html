@@ -1,59 +1,33 @@
-<ion-header class="ion-no-border">
-  <ion-toolbar>
-    <ion-title style="color: #6B9080; font-weight: bold;">K'ALMA</ion-title>
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      Gestão App
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
+<ion-content [fullscreen]="true" class="ion-padding">
   
-  <div class="welcome-card">
-    <h1 style="color: #6B9080; margin-top: 0;">Olá! 🌿</h1>
-    <p style="color: #888; font-size: 0.9rem;">
-      Gerencie seus aromas e vendas com tranquilidade.
-    </p>
-  </div>
-
-  <h3 style="margin-left: 10px; color: #555; font-size: 1rem;">Acesso Rápido</h3>
-
   <div id="container">
-    
-    <ion-button 
-      expand="block" 
-      size="large" 
-      class="ion-margin-bottom"
-      (click)="navegar('/cadastro-comprador')" 
-      style="--background: #6B9080; --color: white;">
-      <ion-icon slot="start" name="person-add-outline"></ion-icon>
-      Novo Comprador
+    <h3>Bem-vindo!</h3>
+    <p>O que deseja fazer hoje?</p>
+
+    <ion-button expand="block" (click)="navegar('/cadastro-comprador')" class="ion-margin-bottom">
+      Cadastrar Comprador
     </ion-button>
 
-    <ion-button 
-      expand="block" 
-      fill="outline" 
-      (click)="navegar('/listar-compradores')" 
-      class="ion-margin-bottom" 
-      style="--border-color: #6B9080; color: #6B9080; --border-width: 2px;">
-      Lista de Compradores
+    <ion-button expand="block" fill="outline" (click)="navegar('/listar-compradores')" class="ion-margin-bottom">
+      Ver Lista de Compradores
     </ion-button>
 
-    <div style="height: 20px;"></div>
+    <div class="ion-margin-top"></div>
 
-    <ion-button 
-      expand="block" 
-      size="large" 
-      (click)="navegar('/cadastro-produto')" 
-      class="ion-margin-bottom"
-      style="--background: #6B9080; --color: white;">
-      <ion-icon slot="start" name="rose-outline"></ion-icon>
-      Novo Produto
+    <ion-button expand="block" color="secondary" (click)="navegar('/cadastro-produto')" class="ion-margin-bottom">
+      Cadastrar Produto
     </ion-button>
 
-    <ion-button 
-      expand="block" 
-      fill="outline" 
-      (click)="navegar('/listar-produtos')" 
-      style="--border-color: #6B9080; color: #6B9080; --border-width: 2px;">
-      Estoque de Produtos
+    <ion-button expand="block" fill="outline" color="secondary" (click)="navegar('/listar-produtos')">
+      Ver Lista de Produtos
     </ion-button>
 
   </div>

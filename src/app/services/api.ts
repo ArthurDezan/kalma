@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class ApiService {
 
-  // ADICIONEI :3000 AQUI
+  // CORREÇÃO: Adicionei :3000
   private apiUrl = 'http://192.168.0.120:3000';
 
   constructor(private http: HttpClient) { }

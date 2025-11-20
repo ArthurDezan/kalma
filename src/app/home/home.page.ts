@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NavController } from '@ionic/angular'; // Importação correta
+import { NavController } from '@ionic/angular'; 
 
 @Component({
   selector: 'app-home',
@@ -12,12 +12,12 @@ export class HomePage {
   constructor(private navCtrl: NavController) {}
 
   navegar(url: string) {
-    // TRUQUE: Tira o foco do botão para não travar a animação
+    // Remove o foco do botão para evitar travamento da tela
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
-
-    // Pequeno atraso para garantir a fluidez
+    
+    // Navega para a próxima página
     setTimeout(() => {
       this.navCtrl.navigateForward(url);
     }, 50);
