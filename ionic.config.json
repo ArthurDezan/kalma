@@ -1,0 +1,7 @@
+{
+  "name": "kalma",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
