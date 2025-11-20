@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router'; // 1. Importar o Roteador
+import { NavController } from '@ionic/angular';
 
 @Component({
   selector: 'app-home',
@@ -9,12 +9,18 @@ import { Router } from '@angular/router'; // 1. Importar o Roteador
 })
 export class HomePage {
 
-  // 2. Injetar o roteador no construtor
-  constructor(private router: Router) {}
+  constructor(private navCtrl: NavController) {}
 
-  // 3. Criar a função que força a mudança de página
   navegar(url: string) {
-    this.router.navigate([url]);
+    // 1. Remove o foco do botão que foi clicado
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+
+    // 2. Dá um pequeno tempo para o navegador processar (50ms)
+    setTimeout(() => {
+      this.navCtrl.navigateForward(url);
+    }, 50);
   }
 
 }

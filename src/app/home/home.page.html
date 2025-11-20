@@ -21,7 +21,7 @@
       expand="block" 
       size="large" 
       class="ion-margin-bottom"
-      routerLink="/cadastro-comprador" 
+      (click)="navegar('/cadastro-comprador')" 
       style="--background: #6B9080; --color: white;">
       <ion-icon slot="start" name="person-add-outline"></ion-icon>
       Novo Comprador
@@ -30,7 +30,7 @@
     <ion-button 
       expand="block" 
       fill="outline" 
-      routerLink="/listar-compradores" 
+      (click)="navegar('/listar-compradores')" 
       class="ion-margin-bottom" 
       style="--border-color: #6B9080; color: #6B9080; --border-width: 2px;">
       Lista de Compradores
@@ -41,7 +41,7 @@
     <ion-button 
       expand="block" 
       size="large" 
-      routerLink="/cadastro-produto" 
+      (click)="navegar('/cadastro-produto')" 
       class="ion-margin-bottom"
       style="--background: #6B9080; --color: white;">
       <ion-icon slot="start" name="rose-outline"></ion-icon>
@@ -51,7 +51,7 @@
     <ion-button 
       expand="block" 
       fill="outline" 
-      routerLink="/listar-produtos" 
+      (click)="navegar('/listar-produtos')" 
       style="--border-color: #6B9080; color: #6B9080; --border-width: 2px;">
       Estoque de Produtos
     </ion-button>
